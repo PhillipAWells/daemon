@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pawells-daemon"
+version = "0.1.0"
+description = "Worker side of the @pawells/daemon protocol"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{ name = "Aaron Wells" }]
+
+[project.urls]
+Repository = "https://github.com/PhillipAWells/daemon"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+pawells_daemon = ["py.typed"]

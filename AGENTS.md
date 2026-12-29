@@ -30,8 +30,17 @@
 
 Inter-process communication between Node.js and Python processes.
 
-- Check: `sh scripts/check.sh`
+- Check: `sh scripts/check.sh`. Set `PYTHON` if `python3`, `python` and `py` are not usable.
+- Python tests only: `sh scripts/check.project.sh`
+- After changing `testdata/vectors/`, run the TypeScript and Python test suites.
+- A protocol change updates `SPEC.md` and every codec: `packages/daemon/src/protocol.ts` and `python/src/pawells_daemon/_protocol.py`.
+- The Python helper uses the standard library only and ships inside the npm package.
+- Keep the version in `packages/daemon/package.json`, `python/pyproject.toml` and `pawells_daemon.__version__` equal.
+- `reference/` is ignored by Git and never committed.
 
 ## Read on demand
 
 - `README.md`: before changing installation or usage.
+- `SPEC.md`: before changing the protocol or `testdata/vectors/`.
+- `packages/daemon/SPEC.md`: before changing host behaviour.
+- `python/SPEC.md`: before changing the helper.
