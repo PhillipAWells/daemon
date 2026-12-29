@@ -34,3 +34,8 @@ coverage/
 !.yarn/sdks
 !.yarn/versions
 # <<< baseline
+
+# Python
+__pycache__/
+*.egg-info/
+.venv/

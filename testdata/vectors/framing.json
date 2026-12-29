@@ -1,0 +1,142 @@
+[
+  {
+    "name": "one frame",
+    "maxFrameBytes": 64,
+    "chunksBase64": [
+      "eyJhIjoxfQo="
+    ],
+    "frames": [
+      "{\"a\":1}"
+    ]
+  },
+  {
+    "name": "CRLF",
+    "maxFrameBytes": 64,
+    "chunksBase64": [
+      "b25lDQp0d28NCg=="
+    ],
+    "frames": [
+      "one",
+      "two"
+    ]
+  },
+  {
+    "name": "only one CR is stripped",
+    "maxFrameBytes": 64,
+    "chunksBase64": [
+      "b25lDQ0K"
+    ],
+    "frames": [
+      "one\r"
+    ]
+  },
+  {
+    "name": "empty lines",
+    "maxFrameBytes": 64,
+    "chunksBase64": [
+      "Cg0K",
+      "b25lCgo="
+    ],
+    "frames": [
+      "one"
+    ]
+  },
+  {
+    "name": "several frames in one chunk",
+    "maxFrameBytes": 64,
+    "chunksBase64": [
+      "b25lCnR3bwp0aHJlZQo="
+    ],
+    "frames": [
+      "one",
+      "two",
+      "three"
+    ]
+  },
+  {
+    "name": "frame split across chunks",
+    "maxFrameBytes": 64,
+    "chunksBase64": [
+      "b24=",
+      "ZQ==",
+      "Cg==",
+      "dHc=",
+      "bwo="
+    ],
+    "frames": [
+      "one",
+      "two"
+    ]
+  },
+  {
+    "name": "split inside a multi-byte character",
+    "maxFrameBytes": 64,
+    "chunksBase64": [
+      "YeI=",
+      "gqxiCg=="
+    ],
+    "frames": [
+      "a€b"
+    ]
+  },
+  {
+    "name": "raw U+2028 does not split",
+    "maxFrameBytes": 64,
+    "chunksBase64": [
+      "YeKAqGLigKljCg=="
+    ],
+    "frames": [
+      "a\u2028b\u2029c"
+    ]
+  },
+  {
+    "name": "exactly at the limit",
+    "maxFrameBytes": 8,
+    "chunksBase64": [
+      "MTIzNDU2NzgK"
+    ],
+    "frames": [
+      "12345678"
+    ]
+  },
+  {
+    "name": "CR counts towards the limit",
+    "maxFrameBytes": 8,
+    "chunksBase64": [
+      "MTIzNDU2NzgNCg=="
+    ],
+    "frames": [],
+    "error": "frame_too_large"
+  },
+  {
+    "name": "one byte over the limit",
+    "maxFrameBytes": 8,
+    "chunksBase64": [
+      "b2sKMTIzNDU2Nzg5Cg=="
+    ],
+    "frames": [
+      "ok"
+    ],
+    "error": "frame_too_large"
+  },
+  {
+    "name": "unterminated oversize data",
+    "maxFrameBytes": 8,
+    "chunksBase64": [
+      "MTIzNDU=",
+      "Njc4OQ=="
+    ],
+    "frames": [],
+    "error": "frame_too_large"
+  },
+  {
+    "name": "unterminated data is not delivered",
+    "maxFrameBytes": 64,
+    "chunksBase64": [
+      "b25lCnR3bw=="
+    ],
+    "frames": [
+      "one"
+    ]
+  }
+]
