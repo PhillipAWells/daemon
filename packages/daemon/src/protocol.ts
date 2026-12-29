@@ -10,8 +10,6 @@ const METHOD_PATTERN = /^[A-Za-z_][A-Za-z0-9_.-]{0,127}$/;
 const CODE_PATTERN = /^[a-z][a-z0-9_]{0,63}$/;
 // With the `u` flag a surrogate pair is one character, so only lone surrogates match.
 const LONE_SURROGATE = /\p{Surrogate}/u;
-// Strings are matched whole, so that brackets inside them are not counted.
-const STRING_OR_BRACKET = /"[^"\\]*(?:\\[\s\S][^"\\]*)*"?|[[\]{}]/g;
 
 export type Message =
 	| { v: 1; type: 'ready'; python: string; helper: string }
@@ -76,12 +74,21 @@ function readMessage(value: unknown): Message {
 	throw new ProtocolError('invalid_message');
 }
 
+// A scan, not a regular expression: V8 overflows its stack on a string with millions of escapes.
 function checkTextDepth(text: string): void {
 	let depth = 0;
-	for (const [token] of text.matchAll(STRING_OR_BRACKET)) {
-		if (token === '[' || token === '{') {
+	let inString = false;
+	for (let index = 0; index < text.length; index++) {
+		const char = text[index];
+		if (inString) {
+			// Brackets inside strings are not counted, and an escaped quote does not end one.
+			if (char === '\\') index++;
+			else if (char === '"') inString = false;
+		} else if (char === '"') {
+			inString = true;
+		} else if (char === '[' || char === '{') {
 			if (++depth > MAX_TEXT_DEPTH) throw new ProtocolError('invalid_json');
-		} else if (token === ']' || token === '}') {
+		} else if (char === ']' || char === '}') {
 			depth--;
 		}
 	}

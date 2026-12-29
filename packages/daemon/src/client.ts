@@ -342,8 +342,9 @@ export class PythonWorker {
 			try {
 				frames.push(chunk);
 			} catch (error) {
-				if (!(error instanceof ProtocolError)) throw error;
-				this.fail(session, new DaemonError('protocol', `The worker sent an invalid frame (${error.code}).`));
+				// The output is untrusted, so no failure to read it may crash the host.
+				const detail = error instanceof ProtocolError ? ` (${error.code})` : '';
+				this.fail(session, new DaemonError('protocol', `The worker sent an invalid frame${detail}.`));
 			}
 		});
 

@@ -22,6 +22,7 @@ Behaviour of the Node.js host. The wire format is in [the protocol specification
 - A timeout or an abort is local: the worker is not told, and its late reply is ignored.
 - With `killOnTimeout`, the timed-out request fails with `request_timeout` and the other sent requests with `worker_exited`.
 - A `fatal` frame gives `dependency_missing` for that code and `protocol` otherwise.
+- A line that cannot be decoded, for whatever reason, fails the session with `protocol`. It never throws in the host.
 
 ## Process
 

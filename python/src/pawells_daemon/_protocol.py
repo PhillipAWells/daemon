@@ -15,8 +15,9 @@ _MAX_SAFE_INTEGER = 2**53 - 1
 METHOD_PATTERN = re.compile(r"[A-Za-z_][A-Za-z0-9_.-]{0,127}")
 CODE_PATTERN = re.compile(r"[a-z][a-z0-9_]{0,63}")
 _SURROGATE = re.compile("[\ud800-\udfff]")
-# Strings are matched whole, so that brackets inside them are not counted.
-_STRING_OR_BRACKET = re.compile(r'"[^"\\]*(?:\\.[^"\\]*)*"?|[\[\]{}]', re.DOTALL)
+# Strings are matched whole, so that brackets inside them are not counted. The quantifiers are
+# possessive: otherwise the matcher keeps backtracking state for every escape.
+_STRING_OR_BRACKET = re.compile(r'"[^"\\]*+(?:\\.[^"\\]*+)*+"?|[\[\]{}]', re.DOTALL)
 
 
 class ProtocolError(Exception):
