@@ -1,5 +1,6 @@
 import base64
 import json
+import tracemalloc
 import unittest
 from pathlib import Path
 
@@ -50,6 +51,21 @@ class EncodeVectors(unittest.TestCase):
         with self.assertRaises(ProtocolError) as caught:
             encode_frame(message, 64)
         self.assertEqual(caught.exception.code, "frame_too_large")
+
+
+class DecodeMemory(unittest.TestCase):
+    def test_escape_heavy_frame(self):
+        count = 500_000
+        line = b'{"v":1,"type":"response","id":"1","result":"' + rb"\n" * count + b'"}'
+        tracemalloc.start()
+        try:
+            message = decode_frame(line)
+            _, peak = tracemalloc.get_traced_memory()
+        finally:
+            tracemalloc.stop()
+        self.assertEqual(message["result"], "\n" * count)
+        # The text and the result take a few bytes per input byte; backtracking state takes over 70.
+        self.assertLess(peak, 8 * len(line))
 
 
 class FramingVectors(unittest.TestCase):

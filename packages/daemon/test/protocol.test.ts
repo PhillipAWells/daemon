@@ -37,6 +37,19 @@ describe('encode vectors', () => {
 	});
 });
 
+describe('decodeFrame', () => {
+	it('decodes a string with millions of escapes', () => {
+		const count = 4_000_000;
+		const line = Buffer.from(`{"v":1,"type":"response","id":"1","result":"${'\\n'.repeat(count)}"}`);
+		expect(decodeFrame(line)).toStrictEqual(response('\n'.repeat(count)));
+	});
+
+	it('does not count brackets after an escaped quote inside a string', () => {
+		const text = `"\\${'['.repeat(200)}`;
+		expect(decodeFrame(encodeFrame(response(text)))).toStrictEqual(response(text));
+	});
+});
+
 describe('encodeFrame', () => {
 	const circular: unknown[] = [];
 	circular.push(circular);
