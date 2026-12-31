@@ -35,19 +35,25 @@
 
 ## Project
 
-Inter-process communication between Node.js and Python processes.
+Inter-process communication between a Node.js or Rust host and a Python worker.
 
 - Check: `sh scripts/check.sh`. Set `PYTHON` if `python3`, `python` and `py` are not usable.
 - Python tests only: `sh scripts/check.project.sh`
-- After changing `testdata/vectors/`, run the TypeScript and Python test suites.
-- A protocol change updates `SPEC.md` and every codec: `packages/daemon/src/protocol.ts` and `python/src/pawells_daemon/_protocol.py`.
+- Rust tests only: `sh scripts/check.rust.sh`
+- After changing `testdata/vectors/`, run the TypeScript, Rust and Python test suites.
+- A protocol change updates `SPEC.md` and every codec: `packages/daemon/src/protocol.ts`, `crates/daemon/src/protocol.rs` and `python/src/pawells_daemon/_protocol.py`.
+- A change of host behaviour applies to both hosts and their `SPEC.md`.
 - The Python helper uses the standard library only and ships inside the npm package.
-- Keep the version in `packages/daemon/package.json`, `python/pyproject.toml` and `pawells_daemon.__version__` equal.
+- Keep the version in `Cargo.toml` (`[workspace.package]`), `packages/daemon/package.json`, `python/pyproject.toml` and `pawells_daemon.__version__` equal.
+- The crate goes to the `pawells` registry (`.cargo/config.toml`), which builds it from a release tag. A published version is permanent, its metadata and README included.
+- A crate that is published has `publish = ["pawells"]` and must be listed in `sources.json` of `PhillipAWells/cargo-registry`; any other member sets `publish = false`. Nothing its build needs lies outside its directory.
+- Rust tests that read files outside the crate go under `crates/daemon/tests/`, which the published crate excludes.
+- This repository is public: name no private project, host, address or local path in a tracked file.
 - `reference/` is ignored by Git and never committed.
 
 ## Read on demand
 
 - `README.md`: before changing installation or usage.
 - `SPEC.md`: before changing the protocol or `testdata/vectors/`.
-- `packages/daemon/SPEC.md`: before changing host behaviour.
+- `packages/daemon/SPEC.md`, `crates/daemon/SPEC.md`: before changing host behaviour.
 - `python/SPEC.md`: before changing the helper.

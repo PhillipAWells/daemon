@@ -1,6 +1,6 @@
 # Protocol version 1
 
-This file specifies the wire format between a host and a worker. Host and helper APIs are specified in `packages/daemon/SPEC.md` and `python/SPEC.md`.
+This file specifies the wire format between a host and a worker. Host and helper APIs are specified in `packages/daemon/SPEC.md`, `crates/daemon/SPEC.md` and `python/SPEC.md`.
 
 ## Transport
 
