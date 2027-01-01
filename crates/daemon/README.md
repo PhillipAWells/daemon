@@ -5,11 +5,9 @@ Run a Python worker from Rust and exchange structured messages with it over stdi
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/PhillipAWells/daemon/blob/main/LICENSE)
 [![Sponsor](https://img.shields.io/github/sponsors/PhillipAWells)](https://github.com/sponsors/PhillipAWells)
 
-Version 0.1.0 is not released yet.
-
 ## Installation
 
-Once released, add the registry to `.cargo/config.toml`:
+Add the registry to `.cargo/config.toml`:
 
 ```toml
 [registries.pawells]
@@ -20,11 +18,11 @@ and the dependency to `Cargo.toml`:
 
 ```toml
 [dependencies]
-pawells-daemon = { version = "0.1", registry = "pawells" }
+pawells-daemon = { version = "0.1.0-dev.1", registry = "pawells" }
 tokio = { version = "1.47", features = ["macros", "rt"] }
 ```
 
-The crate needs a Tokio runtime with the IO and time drivers, and Python 3.11 or later. The worker uses the Python helper, which the crate does not include. Install it from Git, at a release tag once there is one:
+The crate needs a Tokio runtime with the IO and time drivers, and Python 3.11 or later. The worker uses the Python helper, which the crate does not include. Install it from Git, at the release tag you use, such as `v0.1.0-dev.1`:
 
 ```bash
 pip install "git+https://github.com/PhillipAWells/daemon@<tag>#subdirectory=python"

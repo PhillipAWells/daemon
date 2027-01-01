@@ -4,7 +4,7 @@ The Python side of [daemon](https://github.com/PhillipAWells/daemon): serve requ
 
 ## Installation
 
-The npm package `@pawells/daemon` includes this helper and puts it on `PYTHONPATH`, so its workers need nothing else. Otherwise install it from Git, at a release tag once there is one:
+The npm package `@pawells/daemon` includes this helper and puts it on `PYTHONPATH`, so its workers need nothing else. Otherwise install it from Git, at the release tag you use, such as `v0.1.0-dev.1`:
 
 ```bash
 pip install "git+https://github.com/PhillipAWells/daemon@<tag>#subdirectory=python"
