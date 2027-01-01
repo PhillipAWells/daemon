@@ -30,7 +30,7 @@ export interface RemoteError {
 export class DaemonError extends Error {
 	public readonly code: DaemonErrorCode;
 
-	/** What the worker sent, for `remote` and `dependency_missing`. */
+	/** What the worker sent, for `remote`, `dependency_missing` and some `protocol` errors. */
 	public readonly remote?: RemoteError;
 
 	constructor(code: DaemonErrorCode, message: string, remote?: RemoteError) {
