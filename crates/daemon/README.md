@@ -21,6 +21,7 @@ and the dependency to `Cargo.toml`:
 ```toml
 [dependencies]
 pawells-daemon = { version = "0.1", registry = "pawells" }
+tokio = { version = "1.47", features = ["macros", "rt"] }
 ```
 
 The crate needs a Tokio runtime with the IO and time drivers, and Python 3.11 or later. The worker uses the Python helper, which the crate does not include. Install it from Git, at a release tag once there is one:
