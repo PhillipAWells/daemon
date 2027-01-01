@@ -5,14 +5,14 @@ Run a Python worker from Node.js and exchange structured messages with it over s
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 [![Sponsor](https://img.shields.io/github/sponsors/PhillipAWells)](https://github.com/sponsors/PhillipAWells)
 
-Version 0.1.0 is not released yet.
+There is no stable release of 0.1.0 yet, only dev builds.
 
 ## Installation
 
-Once released:
+Install the dev build. Without `@dev` you get an empty placeholder until the first release.
 
 ```bash
-yarn add @pawells/daemon
+yarn add @pawells/daemon@dev
 ```
 
 The package is ESM-only, has no runtime dependencies and needs Node.js 22 or later and Python 3.11 or later. It includes the Python helper, `pawells_daemon`, so the worker needs no separate installation.

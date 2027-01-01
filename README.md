@@ -12,17 +12,17 @@ A Node.js or Rust host starts a Python worker and exchanges JSON messages with i
 
 | Part | Description |
 | --- | --- |
-| [`@pawells/daemon`](packages/daemon/README.md) | Node.js host. Version 0.1.0, not released yet. |
-| [`pawells-daemon`](crates/daemon/README.md) | Rust host. Version 0.1.0, not released yet. |
+| [`@pawells/daemon`](packages/daemon/README.md) | Node.js host. Dev builds of 0.1.0 only, so far. |
+| [`pawells-daemon`](crates/daemon/README.md) | Rust host. Dev builds of 0.1.0 only, so far. |
 | [`pawells_daemon`](python/README.md) | Python helper for the worker |
 | [Protocol](SPEC.md) | Wire format, version 1, with shared vectors in `testdata/vectors/` |
 
 ## Installation
 
-Once released:
+Install the dev build. Without `@dev` you get an empty placeholder until the first release.
 
 ```bash
-yarn add @pawells/daemon
+yarn add @pawells/daemon@dev
 ```
 
 The npm package includes the Python helper.
